@@ -1,0 +1,224 @@
+﻿<Page x:Class="MiniKiosk_CFA.Presentation.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:MiniKiosk_CFA.Presentation"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      xmlns:um="using:Uno.Material"
+      NavigationCacheMode="Required">
+
+    <Page.Background>
+        <ImageBrush ImageSource="/Assets/Images/bg1.png" Stretch="UniformToFill" />
+        
+    </Page.Background>
+   
+    <ScrollViewer IsTabStop="True">
+        <Grid utu:SafeArea.Insets="VisibleBounds"
+              Padding="0"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Header -->
+                <RowDefinition Height="*" />
+                <!-- Content -->
+            </Grid.RowDefinitions>
+
+            <!-- Custom Header Bar -->
+            <Grid Grid.Row="0"
+                  Margin="0,0,0,40"
+                  Background="White"
+                  HorizontalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="patient_Kiosk"
+                    Text="Patient Kiosk"
+                           FontSize="20"
+                           Margin="10,0,0,0"
+                           
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Foreground="Black" />
+
+                <StackPanel Orientation="Horizontal"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Spacing="10">
+                    <Image Source="/Assets/Images/home.png"
+                           Width="28"
+                           Height="28"
+                           Margin="0,0,10,0"
+                           Stretch="Uniform"
+                           Tapped="HomeImage_Click"/>
+                    <Image Source="/Assets/Images/arrowright.png"
+                           Width="28"
+                           Height="28"
+                           Margin="0,0,10,0"
+                           Stretch="Uniform" />
+                </StackPanel>
+            </Grid>
+
+            <Grid>
+                <TextBlock  x:Name="greeting"
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left"
+                    Margin="10,60,0,0"
+                    TextWrapping="Wrap"
+                     Width="Auto" 
+                    MaxWidth="400">
+    Welcome to Patient Kiosk
+                </TextBlock>
+            </Grid>
+
+            <Grid Grid.Row="1"
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch"
+                  MaxHeight="600"
+                  MaxWidth="400"
+      Padding="20">
+
+                <Grid.Background>
+                    <ImageBrush ImageSource="/Assets/Images/bg.png" Stretch="UniformToFill" />
+                </Grid.Background>
+
+                <StackPanel Orientation="Vertical"
+                VerticalAlignment="Top"
+                Spacing="10">
+
+                    <!-- Inputs and checkbox -->
+                    <TextBlock x:Name="enter_vital_bingo_ID"
+                        Text="Enter Reference ID from Vital BINGO"
+                   FontSize="15"
+                   Foreground="White"
+                   TextWrapping="WrapWholeWords"
+                   TextAlignment="Left"
+                   Margin="0,5,0,0" />
+
+                    <TextBox Text="{Binding Name, Mode=TwoWay}"
+                 PlaceholderText="PID..."
+                 Background="White"
+                 CornerRadius="10"
+                 Height="48" />
+
+                    <Button x:Name="login"
+                        Content="Login"
+                Background="#4382CF"
+                CornerRadius="10"
+                Height="48"
+                HorizontalAlignment="Stretch"
+                Command="{Binding GoToSecond}" />
+
+                    <CheckBox x:Name="T_C"
+                        Content="Terms &amp; Conditions"
+                  Foreground="White"
+                  FontSize="16"
+                  HorizontalAlignment="Center"
+                  IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" />
+
+                    <!-- Image -->
+                    <Image Source="/Assets/Images/VitalBingo.png"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Stretch"
+               Height="180"
+               Stretch="Uniform" />
+
+                    <!-- Wi-Fi & Network panel directly below image -->
+                    <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0"
+                    Spacing="40">
+
+                        <!-- Signal Section -->
+                        <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Center">
+                            <Image Source="/Assets/Images/signal.png"
+                       Width="40" Height="40"
+                       HorizontalAlignment="Center" />
+                            <TextBlock x:Name="no_network"
+                                Text="No Network"
+                           Foreground="White"
+                           FontSize="14"
+                           HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Wi-Fi Section -->
+                        <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Center">
+                            <Image Source="/Assets/Images/wifi.png"
+                       Width="40" Height="40"
+                       HorizontalAlignment="Center" />
+                            <TextBlock x:Name="IpAddressText"
+                           Text="172.16.75.96"
+                           Foreground="White"
+                           FontSize="14"
+                           HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <!-- Define two columns: Left for TextBlock, Right for Button -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left side: TextBlock -->
+                <TextBlock
+        VerticalAlignment="Bottom"
+        HorizontalAlignment="Left"
+        Margin="20,0,0,20"
+        TextWrapping="Wrap"
+        MaxWidth="400"
+        Grid.Column="0">
+
+        <!-- Big bold "KIOSK" -->
+        <Run Text="KIOSK" FontSize="28" FontWeight="Bold" Foreground="White" />
+
+        <!-- Spacer -->
+        <Run Text="  " />
+
+        <!-- First line of subtext -->
+        <Run Text="Powered by" FontSize="14" Foreground="White" />
+        <LineBreak/>
+
+        <!-- Second line of subtext -->
+        <Run Text="Criterion Tech Pvt. Ltd." FontSize="14" Foreground="White" />
+                </TextBlock>
+
+                <!-- Right side: Button -->
+                <Button x:Name="LanguageToggleButton"
+        Content="हिन्दी"
+        Click="LanguageToggleButton_Click"
+        Background="#4FA2DA"
+        VerticalAlignment="Bottom"
+        HorizontalAlignment="Right"
+        Margin="0,0,20,20"
+        Padding="15,5"
+        FontSize="16" />
+
+            </Grid>
+
+
+            <Grid x:Name="LoaderOverlay"
+          Background="#80000000"
+          Visibility="Collapsed"
+          Grid.RowSpan="2">
+                <ProgressRing IsActive="True"
+                      Width="60"
+                      Height="60"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>

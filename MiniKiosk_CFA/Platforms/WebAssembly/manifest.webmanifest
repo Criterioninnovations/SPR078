@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "MiniKiosk_CFA",
+  "display": "standalone",
+  "name": "MiniKiosk_CFA",
+  "short_name": "MiniKiosk_CFA",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
