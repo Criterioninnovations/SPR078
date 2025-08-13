@@ -209,16 +209,44 @@
             </Grid>
 
 
-            <Grid x:Name="LoaderOverlay"
-          Background="#80000000"
-          Visibility="Collapsed"
-          Grid.RowSpan="2">
+            <!--<Grid x:Name="LoaderOverlay"
+                  Background="#80000000"
+                  Visibility="Collapsed"
+                  Grid.RowSpan="2">
                 <ProgressRing IsActive="True"
                       Width="60"
                       Height="60"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center"/>
+            </Grid>-->
+            <Grid x:Name="LoaderOverlay"
+      Background="#80000000"
+      Visibility="Collapsed"
+      Grid.RowSpan="2"
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch"
+      Canvas.ZIndex="1000"
+        >
+                
+                <!-- Center stack -->
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Height="100">
+                    <!-- Progress Ring -->
+                    <ProgressRing IsActive="True"
+                      Width="100"
+                      Height="100"
+                      Foreground="White"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center" />
+
+                    <!-- Logo in center -->
+                    <Image Source="/Assets/Images/Tech.png"
+               Width="50"
+               Height="50"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center" />
+                </Grid>
             </Grid>
+
         </Grid>
     </ScrollViewer>
 </Page>
