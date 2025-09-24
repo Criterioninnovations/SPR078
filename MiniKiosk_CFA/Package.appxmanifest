@@ -25,7 +25,17 @@
     </Application>
   </Applications>
 
-  <Capabilities>
+  <!--<Capabilities>
     <rescap:Capability Name="runFullTrust" />
-  </Capabilities>
+  </Capabilities>-->
+    <Capabilities>
+        <rescap:Capability Name="runFullTrust" />
+        <DeviceCapability Name="serialcommunication">
+            <Device Id="any">
+                <Function Type="name:serialPort" />
+            </Device>
+        </DeviceCapability>
+        <Capability Name="privateNetworkClientServer" />
+    </Capabilities>
+
 </Package>

@@ -1,0 +1,32 @@
+[
+  {
+    "Timestamp": "22-09-2025 14:10:29",
+    "Message": "The PortName cannot be empty. (Parameter \u0027PortName\u0027)",
+    "Module": "SPO2 and Pulse rate Page"
+  },
+  {
+    "Timestamp": "22-09-2025 14:10:48",
+    "Message": "The PortName cannot be empty. (Parameter \u0027PortName\u0027)",
+    "Module": "SPO2 and Pulse rate Page"
+  },
+  {
+    "Timestamp": "22-09-2025 14:19:20",
+    "Message": "Unable to connect to the remote server",
+    "Module": "Height Weight Measurement Page"
+  },
+  {
+    "Timestamp": "22-09-2025 14:23:38",
+    "Message": "Unable to connect to the remote server",
+    "Module": "Height Weight Measurement Page"
+  },
+  {
+    "Timestamp": "22-09-2025 14:24:27",
+    "Message": "Unable to connect to the remote server",
+    "Module": "Height Weight Measurement Page"
+  },
+  {
+    "Timestamp": "22-09-2025 15:55:35",
+    "Message": "Could not find file \u0027COM3\u0027.",
+    "Module": "SPO2 and Pulse rate Page"
+  }
+]

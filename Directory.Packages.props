@@ -7,4 +7,10 @@
   -->
   <ItemGroup>
   </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageVersion Include="SerialPortStream" Version="2.4.2" />
+    <PackageVersion Include="System.IO.Ports" Version="9.0.8" />
+    <PackageVersion Include="System.Net.WebSockets.Client" Version="4.3.2" />
+  </ItemGroup>
 </Project>

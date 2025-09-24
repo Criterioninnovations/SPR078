@@ -6,12 +6,29 @@
       xmlns:utu="using:Uno.Toolkit.UI"
       xmlns:um="using:Uno.Material"
       NavigationCacheMode="Required">
+    <Page.Resources>
+        <Style x:Key="KeyStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <!-- Reduced width -->
+            <Setter Property="Height" Value="28"/>
+            <!-- Reduced height -->
+            <Setter Property="FontSize" Value="14"/>
+            <!-- Optional: smaller text -->
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="#00A5BB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+    </Page.Resources>
 
     <Page.Background>
         <ImageBrush ImageSource="/Assets/Images/bg1.png" Stretch="UniformToFill" />
-        
+
     </Page.Background>
-   
+
     <ScrollViewer IsTabStop="True">
         <Grid utu:SafeArea.Insets="VisibleBounds"
               Padding="0"
@@ -27,113 +44,279 @@
 
             <!-- Custom Header Bar -->
             <Grid Grid.Row="0"
-                  Margin="0,0,0,40"
+                  Margin="0,0,0,50"
                   Background="White"
                   HorizontalAlignment="Stretch">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-
-                <TextBlock x:Name="patient_Kiosk"
-                    Text="Patient Kiosk"
+                <TextBlock x:Name="patient_Kiosk" 
+                           Text="Patient Kiosk"
                            FontSize="20"
                            Margin="10,0,0,0"
-                           
                            FontWeight="SemiBold"
+                           FontFamily="Segoe UI"
                            VerticalAlignment="Center"
                            Foreground="Black" />
+
 
                 <StackPanel Orientation="Horizontal"
                             Grid.Column="1"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Spacing="10">
+                    
                     <Image Source="/Assets/Images/home.png"
+                           Width="25"
+                           Height="25"
+                           Margin="0,0,10,0"
+                           Stretch="Uniform"
+                           Tapped="HomeImage_Click"
+                           />
+                    <Image Source="/Assets/Images/arrowright.png"
                            Width="28"
+                           Height="38"
+                           Margin="0,0,10,0"
+                           Stretch="Uniform"
+                           Tapped="ArrowImage_Click"/>
+
+                    <Image Source="/Assets/Images/admin.png"
+                           Width="32"
                            Height="28"
                            Margin="0,0,10,0"
                            Stretch="Uniform"
-                           Tapped="HomeImage_Click"/>
-                    <Image Source="/Assets/Images/arrowright.png"
-                           Width="28"
-                           Height="28"
-                           Margin="0,0,10,0"
-                           Stretch="Uniform" />
+                           Tapped="AdminImage_Click"
+                          />
+                    
                 </StackPanel>
             </Grid>
 
             <Grid>
                 <TextBlock  x:Name="greeting"
-                    FontSize="28"
-                    FontWeight="Bold"
+                    FontSize="25"
                     Foreground="White"
                     VerticalAlignment="Top"
                     HorizontalAlignment="Left"
                     Margin="10,60,0,0"
                     TextWrapping="Wrap"
-                     Width="Auto" 
+                     Width="Auto"
+                     FontFamily="Segoe UI"
                     MaxWidth="400">
-    Welcome to Patient Kiosk
+                                        Welcome to Patient Kiosk
                 </TextBlock>
+                <Button
+                    Grid.Column="1"
+                    Content="Exit"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    Margin="0,60,10,0"
+                    Click="ExitButton_Click"/>
             </Grid>
 
+
+
+
+
             <Grid Grid.Row="1"
-      HorizontalAlignment="Stretch"
-      VerticalAlignment="Stretch"
-                  MaxHeight="600"
-                  MaxWidth="400"
-      Padding="20">
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top"
+                  MaxHeight="550"
+                  MaxWidth="500"
+                  Margin="10,10,10,0"
+                  Background="#B3376493"
+                  Padding="5"
+                  CornerRadius="8"  >
 
-                <Grid.Background>
-                    <ImageBrush ImageSource="/Assets/Images/bg.png" Stretch="UniformToFill" />
-                </Grid.Background>
 
-                <StackPanel Orientation="Vertical"
-                VerticalAlignment="Top"
-                Spacing="10">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Top"
+                            Spacing="5">
 
                     <!-- Inputs and checkbox -->
-                    <TextBlock x:Name="enter_vital_bingo_ID"
-                        Text="Enter Reference ID from Vital BINGO"
-                   FontSize="15"
-                   Foreground="White"
-                   TextWrapping="WrapWholeWords"
-                   TextAlignment="Left"
-                   Margin="0,5,0,0" />
+                    <TextBlock x:Name="enter_vital_bingo_ID" x:FieldModifier="public"
+                               Text="Enter Reference ID from Vital BINGO"
+                               FontSize="15"
+                               FontFamily="Segoe UI"
+                               Foreground="White"
+                               TextWrapping="WrapWholeWords"
+                               TextAlignment="Left"
+                               Margin="25,15,0,0" />
 
-                    <TextBox Text="{Binding Name, Mode=TwoWay}"
-                 PlaceholderText="PID..."
-                 Background="White"
-                 CornerRadius="10"
-                 Height="48" />
+                  
 
+
+                    <TextBox x:Name="PID"
+                             FontFamily="Segoe UI"
+                             PlaceholderText="PID..."
+                             Background="White"
+                             CornerRadius="5"
+                             KeyDown="TextBox_KeyDown"
+                             Height="35"
+                             MinHeight="0"
+                             FontSize="16"
+                             Padding="10,0,10,6"  
+                             HorizontalAlignment="Stretch"
+                             Margin="20,0,20,0"
+                              GotFocus="TextBox_GotFocus"
+                              LostFocus="TextBox_LostFocus"
+                             VerticalContentAlignment="Center" />
+
+
+
+                    <!--<Grid x:Name="VirtualKeypad" Visibility="Collapsed"
+                          Width="250" Height="190" Background="#B3376493" CornerRadius="10"
+                          VerticalAlignment="Top" Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        --><!-- Number Buttons --><!--
+                        <Button Content="1" Grid.Row="0" Grid.Column="0" Click="Key_Click" Margin="5,5,0,0" Background="#00A5BB"/>
+                        <Button Content="2" Grid.Row="0" Grid.Column="1" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="3" Grid.Row="0" Grid.Column="2" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="4" Grid.Row="1" Grid.Column="0" Click="Key_Click" Margin="5,5,0,0" Background="#00A5BB"/>
+                        <Button Content="5" Grid.Row="1" Grid.Column="1" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="6" Grid.Row="1" Grid.Column="2" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="7" Grid.Row="2" Grid.Column="0" Click="Key_Click" Margin="5,5,0,0" Background="#00A5BB"/>
+                        <Button Content="8" Grid.Row="2" Grid.Column="1" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="9" Grid.Row="2" Grid.Column="2" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        <Button Content="0" Grid.Row="3" Grid.Column="1" Click="Key_Click" Margin="0,5,0,0" Background="#00A5BB"/>
+                        --><!-- Backspace and Done --><!--
+                        <Button Content="⌫" Grid.Row="3" Margin="5,5,0,0" Grid.Column="0" Click="Backspace_Click"/>
+                        <Button Content="Done" Grid.Row="3" Margin="0,5,0,0" Grid.Column="2" Click="Done_Click"/>
+                    </Grid>-->
+                    
+                    <Grid x:Name="VirtualKeypad" Visibility="Collapsed"
+                          Width="450" Background="#B3376493" CornerRadius="10"
+                          VerticalAlignment="Top" Margin="0,10,0,10">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <!-- Numbers -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- QWERTY -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- ASDF -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- ZXCV -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Space, Backspace, Done -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Number row -->
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,0">
+                            <Button Content="1" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="2" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="3" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="4" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="5" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="6" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="7" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="8" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="9" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="0" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                        </StackPanel>
+
+                        <!-- QWERTY row -->
+                        <!-- QWERTY row -->
+                        <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,0">
+                            <Button Content="q" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="w" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="e" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="r" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="t" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="y" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="u" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="i" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="o" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="p" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                        </StackPanel>
+
+                        <!-- ASDF row -->
+                        <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center" Margin="15,0,0,0">
+                            <Button Content="a" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="s" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="d" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="f" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="g" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="h" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="j" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="k" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="l" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                        </StackPanel>
+
+                        <!-- ZXCV row -->
+                        <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Center" Margin="20,0,0,0">
+                            <Button Content="z" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="x" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="c" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="v" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="b" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="n" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="m" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                        </StackPanel>
+
+
+                        <!-- Controls row -->
+                        <StackPanel Orientation="Horizontal" Grid.Row="4" HorizontalAlignment="Center" Margin="0,5,0,5">
+                            <Button Content="␣" Width="100" Click="Key_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="⌫" Width="50" Click="Backspace_Click" Style="{StaticResource KeyStyle}" />
+                            <Button Content="Done" Width="60" Click="Done_Click" Style="{StaticResource KeyStyle}" />
+                        </StackPanel>
+                    </Grid>
+
+
+                    <!-- Reduced size Button -->
                     <Button x:Name="login"
-                        Content="Login"
-                Background="#4382CF"
-                CornerRadius="10"
-                Height="48"
-                HorizontalAlignment="Stretch"
-                Command="{Binding GoToSecond}" />
+                            Content="Login"
+                            Background="#00A5BB"
+                            Foreground="White"
+                            CornerRadius="5"
+                            Height="35"
+                            MinHeight="0"
+                            FontSize="14"
+                            HorizontalAlignment="Stretch"
+                           Margin="20,0,20,0"
+                            Click="PIDLogin"/>
 
-                    <CheckBox x:Name="T_C"
-                        Content="Terms &amp; Conditions"
-                  Foreground="White"
-                  FontSize="16"
-                  HorizontalAlignment="Center"
-                  IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}" />
 
-                    <!-- Image -->
-                    <Image Source="/Assets/Images/VitalBingo.png"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Stretch"
-               Height="180"
-               Stretch="Uniform" />
+                  
+
+                    <CheckBox x:Name="T_C" 
+                              Content="Terms &amp; Conditions"
+                              Foreground="White"
+                              FontSize="13"
+                              FontFamily="Segoe UI"
+                              HorizontalAlignment="Center"
+                              IsEnabled="True"   
+                              IsChecked="{Binding IsTermsAccepted, Mode=TwoWay}"
+                              Margin="0"/>
+
+
+
+
+                        <Grid Margin="20,0,20,0"
+      HorizontalAlignment="Stretch"
+                          CornerRadius="5"
+      VerticalAlignment="Stretch">
+                        <Image x:Name="RoundedImage"
+           Source="/Assets/Images/VitalBingo.png"
+           Stretch="UniformToFill"/>
+                    </Grid>
+
 
                     <!-- Wi-Fi & Network panel directly below image -->
                     <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
-                    Margin="0,10,0,0"
+                    Margin="0,10,0,10"
                     Spacing="40">
 
                         <!-- Signal Section -->
@@ -142,11 +325,12 @@
                             <Image Source="/Assets/Images/signal.png"
                        Width="40" Height="40"
                        HorizontalAlignment="Center" />
-                            <TextBlock x:Name="no_network"
+                            <TextBlock x:Name="no_network" 
                                 Text="No Network"
-                           Foreground="White"
-                           FontSize="14"
-                           HorizontalAlignment="Center" />
+                                Foreground="White"
+                                FontSize="14"
+                                FontFamily="Segoe UI"
+                                HorizontalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Wi-Fi Section -->
@@ -157,77 +341,81 @@
                        HorizontalAlignment="Center" />
                             <TextBlock x:Name="IpAddressText"
                            Text="172.16.75.96"
+                             FontFamily="Segoe UI"           
                            Foreground="White"
                            FontSize="14"
                            HorizontalAlignment="Center" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
-            </Grid>
+
+
+ </Grid>
+
+
+            
 
             <Grid Grid.Row="1">
-                <!-- Define two columns: Left for TextBlock, Right for Button -->
+                <!-- Define two columns: Left for logo text, Right for button -->
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <!-- Left side: TextBlock -->
-                <TextBlock
-        VerticalAlignment="Bottom"
-        HorizontalAlignment="Left"
-        Margin="20,0,0,20"
-        TextWrapping="Wrap"
-        MaxWidth="400"
-        Grid.Column="0">
+                <!-- LEFT: KIOSK + Powered by + Criterion Tech Pvt. Ltd. -->
+                <StackPanel Orientation="Horizontal"
+                VerticalAlignment="Bottom"
+                Margin="10,0,0,10">
 
-        <!-- Big bold "KIOSK" -->
-        <Run Text="KIOSK" FontSize="28" FontWeight="Bold" Foreground="White" />
+                    <!-- Big bold KIOSK -->
+                    <TextBlock Text="KIOSK"
+                   FontSize="28"
+                   FontFamily="Segoe UI"
+                   Foreground="White"
+                   VerticalAlignment="Center" />
 
-        <!-- Spacer -->
-        <Run Text="  " />
+                    <!-- Two lines to the right of KIOSK -->
+                    <StackPanel Margin="10,0,0,0"
+                    VerticalAlignment="Center">
+                        <TextBlock Text="Powered by"
+                       FontSize="8"
+                       FontFamily="Segoe UI"
+                       Foreground="White" />
+                        <TextBlock Text="Criterion Tech Pvt. Ltd."
+                       FontSize="8"
+                       FontFamily="Segoe UI"
+                       Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
 
-        <!-- First line of subtext -->
-        <Run Text="Powered by" FontSize="14" Foreground="White" />
-        <LineBreak/>
-
-        <!-- Second line of subtext -->
-        <Run Text="Criterion Tech Pvt. Ltd." FontSize="14" Foreground="White" />
-                </TextBlock>
-
-                <!-- Right side: Button -->
+                <!-- RIGHT: Language toggle button -->
                 <Button x:Name="LanguageToggleButton"
-        Content="हिन्दी"
-        Click="LanguageToggleButton_Click"
-        Background="#4FA2DA"
-        VerticalAlignment="Bottom"
-        HorizontalAlignment="Right"
-        Margin="0,0,20,20"
-        Padding="15,5"
-        FontSize="16" />
+            Content="हिन्दी"
+            Click="LanguageToggleButton_Click"
+            Background="#00A5BB"
+            VerticalAlignment="Bottom"
+            HorizontalAlignment="Right"
+            Margin="0,0,20,10"
+            Padding="10,5"
+            FontSize="14"
+            Grid.Column="1"/>
 
+
+
+
+                
             </Grid>
 
 
-            <!--<Grid x:Name="LoaderOverlay"
+            <Grid x:Name="LoaderOverlay"
                   Background="#80000000"
                   Visibility="Collapsed"
-                  Grid.RowSpan="2">
-                <ProgressRing IsActive="True"
-                      Width="60"
-                      Height="60"
-                      HorizontalAlignment="Center"
-                      VerticalAlignment="Center"/>
-            </Grid>-->
-            <Grid x:Name="LoaderOverlay"
-      Background="#80000000"
-      Visibility="Collapsed"
-      Grid.RowSpan="2"
-      HorizontalAlignment="Stretch"
-      VerticalAlignment="Stretch"
-      Canvas.ZIndex="1000"
+                  Grid.RowSpan="2"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  Canvas.ZIndex="1000"
         >
-                
+
                 <!-- Center stack -->
                 <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Height="100">
                     <!-- Progress Ring -->
@@ -239,14 +427,21 @@
                       VerticalAlignment="Center" />
 
                     <!-- Logo in center -->
-                    <Image Source="/Assets/Images/Tech.png"
-               Width="50"
-               Height="50"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center" />
+                    <Border Width="50"
+                            Height="50"
+                            CornerRadius="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"> 
+                        <Image Source="/Assets/Images/Tech.png"
+                               Stretch="Fill" />
+                    </Border>
+
                 </Grid>
             </Grid>
 
         </Grid>
     </ScrollViewer>
+
+
+
 </Page>

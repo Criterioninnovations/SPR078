@@ -1,0 +1,374 @@
+﻿<!--<Page
+    x:Class="MiniKiosk_CFA.Presentation.Pages.Admin.USBPort"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MiniKiosk_CFA.Presentation.Pages.Admin"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+
+    </Grid>
+</Page>-->
+
+
+
+<Page
+    x:Class="MiniKiosk_CFA.Presentation.Pages.Admin.USBPort"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MiniKiosk_CFA.Presentation.Pages.Admin"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+   >
+
+    <Page.Background>
+        <ImageBrush ImageSource="/Assets/Images/bg1.png" Stretch="UniformToFill"/>
+    </Page.Background>
+
+    <Grid Padding="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+        <!-- Layout with scrollable content + bottom fixed row -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <!-- Scrollable content -->
+            <RowDefinition Height="Auto" />
+            <!-- Fixed bottom buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Scrollable Content -->
+        <ScrollViewer Grid.Row="0" IsTabStop="True" VerticalScrollBarVisibility="Auto">
+            <Grid MinHeight="600" VerticalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+
+                <Grid Grid.Row="0"
+                     Margin="0,0,0,40"
+                     Background="White"
+                     HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="patient_Kiosk"
+                              Text="Patient Kiosk"
+                               FontSize="20"
+                               FontFamily="Segoe UI"
+                              Margin="10,0,0,0"
+                              FontWeight="SemiBold"
+                              VerticalAlignment="Center"
+                              Foreground="Black" />
+
+                    <StackPanel Orientation="Horizontal"
+                               Grid.Column="1"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Spacing="10"
+                               >
+                        <!--<Image Source="/Assets/Images/home.png"
+                              Width="25"
+                              Height="25"
+                              Margin="0,0,10,0"
+                              Stretch="Uniform"
+                              Tapped="HomeImage_Click"/>-->
+                        <Image Source="/Assets/Images/arrowright.png"
+                              Width="28"
+                              Height="28"
+                              Margin="0,0,10,0"
+                              Tapped="ArrowImage_Click"
+                              Stretch="Uniform" />
+                        <Image Source="/Assets/Images/admin.png"
+       Width="32"
+       Height="28"
+       Margin="0,0,10,0"
+       Stretch="Uniform"
+       Tapped="AdminImage_Click"
+      />
+                    </StackPanel>
+                </Grid>
+
+                <Grid>
+                    <TextBlock 
+                               FontSize="25"
+                               Foreground="White"
+                               VerticalAlignment="Top"
+                               HorizontalAlignment="Left"
+                               Margin="10,60,0,0"
+                               TextWrapping="Wrap"
+                                Width="Auto"
+                        FontFamily="Segoe UI"
+                               MaxWidth="400">
+                                             USB Port Select
+                    </TextBlock>
+                </Grid>
+
+
+                <Grid Grid.Row="1"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top"
+                  MaxHeight="550"
+                  MaxWidth="400"
+                  Margin="0,10,0,0"
+                  Background="#B3376493"
+    
+    CornerRadius="8"
+                  Padding="5">
+
+               
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Width="350" Background="Transparent">
+
+                        <!-- Reusable Styles should come first -->
+                        <StackPanel.Resources>
+                            <Style TargetType="TextBlock" x:Key="LabelStyle">
+                                <Setter Property="FontSize" Value="18"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Margin" Value="0,0,0,5"/>
+                            </Style>
+
+                            <Style TargetType="ComboBox" x:Key="ComboBoxStyle">
+                                <Setter Property="Height" Value="35"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="Margin" Value="0,0,10,0"/>
+                            </Style>
+
+                            <Style TargetType="Button" x:Key="ButtonStyle">
+                                <Setter Property="Height" Value="35"/>
+                                <Setter Property="Width" Value="100"/>
+                                <Setter Property="FontSize" Value="14"/>
+                                <Setter Property="Margin" Value="10,0,0,0"/>
+                                <Setter Property="Background" Value="#2196F3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                            </Style>
+                        </StackPanel.Resources>
+
+                        <!-- Title -->
+                        <TextBlock Text="Please Select Port"
+                                   FontFamily="Segoe UI"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="White"
+               Margin="0,20,0,30"
+               HorizontalAlignment="Center" />
+
+                        <!-- SPO2 Port -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="SPO2 Port" Style="{StaticResource LabelStyle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="SPO2PortComboBox"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          Grid.Column="0"
+                                          Background="#B3376493"
+                                          CornerRadius="10"
+                                          Foreground="Wheat"
+                                          PlaceholderText="Select SPO2 Port"/>
+
+                                <Button Content="Refresh"
+                                        Style="{StaticResource ButtonStyle}"
+                                        Grid.Column="1"
+                                        CornerRadius="20"
+                                        Background="#00A5BB"
+                                        Click="RefreshSPO2Ports_Click"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- Height Port -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Height Port" Style="{StaticResource LabelStyle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="HeightPortComboBox"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          Grid.Column="0"
+                                          Background="#B3376493"
+                                          CornerRadius="10"
+                                          Foreground="Wheat"
+                                          PlaceholderText="Select Height Port"/>
+
+                                <Button Content="Refresh"
+                                        Style="{StaticResource ButtonStyle}"
+                                        Grid.Column="1"
+                                        Background="#00A5BB"
+                                        CornerRadius="20"
+                                        Click="RefreshHeightPorts_Click"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- BP Port -->
+                        <StackPanel Margin="0,0,0,30">
+                            <TextBlock Text="BP Port" Style="{StaticResource LabelStyle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="BPPortComboBox"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          Grid.Column="0"
+                                          Background="#B3376493"
+                                          CornerRadius="10"
+                                          Foreground="Wheat"
+                                          PlaceholderText="Select BP Port"/>
+
+                                <Button Content="Refresh"
+                                        Style="{StaticResource ButtonStyle}"
+                                        Grid.Column="1"
+                                        CornerRadius="20"
+                                         Background="#00A5BB"
+                                        Click="RefreshBPPorts_Click"/>
+                            </Grid>
+                        </StackPanel>
+
+
+                            <!--Printer Port-->
+
+
+                        <StackPanel Margin="0,0,0,30">
+                            <TextBlock Text="Printer Port" Style="{StaticResource LabelStyle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="PrinterPortComboBox"
+                                           Style="{StaticResource ComboBoxStyle}"
+                                           Grid.Column="0"
+                                           Background="#B3376493"
+                                           CornerRadius="10"
+                                           Foreground="Wheat"
+                                           PlaceholderText="Select Print Port"/>
+
+                                <Button Content="Refresh"
+                                         Style="{StaticResource ButtonStyle}"
+                                         Grid.Column="1"
+                                         CornerRadius="20"
+                                         Background="#00A5BB"
+                                         Click="RefreshPrinterPorts_Click"/>     
+                            </Grid>
+                        </StackPanel>
+
+
+
+
+
+
+
+
+
+                        <!--Port End-->
+
+
+                        
+                        <!-- Update Ports Button -->
+                        <Button Content="Update Ports"
+                                Width="170"
+                                Height="40"
+                                FontSize="18"
+                                Click="UpdatePort_Click"
+                                HorizontalAlignment="Center"
+                                ToolTipService.ToolTip="Update Selected Ports"
+                                Background="#4CAF50"
+                                Foreground="White"
+                                BorderBrush="Transparent"
+                                Margin="0,0,0,20"/>
+                    </StackPanel>
+
+                </Grid>
+
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Bottom Row -->
+        <Grid Grid.Row="1">
+            <!-- Define two columns: Left for logo text, Right for button -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT: KIOSK + Powered by + Criterion Tech Pvt. Ltd. -->
+            <StackPanel Orientation="Horizontal"
+        VerticalAlignment="Bottom"
+        Margin="10,0,0,10">
+
+                <!-- Big bold KIOSK -->
+                <TextBlock Text="KIOSK"
+           FontSize="28"
+           FontFamily="Segoe UI"
+           Foreground="White"
+           VerticalAlignment="Center" />
+
+                <!-- Two lines to the right of KIOSK -->
+                <StackPanel Margin="10,0,0,0"
+            VerticalAlignment="Center">
+                    <TextBlock Text="Powered by"
+               FontSize="8"
+               FontFamily="Segoe UI"
+               Foreground="White" />
+                    <TextBlock Text="Criterion Tech Pvt. Ltd."
+               FontSize="8"
+               FontFamily="Segoe UI"
+               Foreground="White" />
+                </StackPanel>
+            </StackPanel>
+
+
+        </Grid>
+
+        <!--Loader-->
+        <Grid x:Name="LoaderOverlay"
+                 Background="#80000000"
+                 Visibility="Collapsed"
+                 Grid.RowSpan="2"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 Canvas.ZIndex="1000"
+       >
+
+            <!-- Center stack -->
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Width="100" Height="100">
+                <!-- Progress Ring -->
+                <ProgressRing IsActive="True"
+                     Width="100"
+                     Height="100"
+                     Foreground="White"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center" />
+
+                <!-- Logo in center -->
+                <Border Width="50"
+                           Height="50"
+                           CornerRadius="150"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center">
+                    <Image Source="/Assets/Images/Tech.png"
+                              Stretch="Fill" />
+                </Border>
+
+            </Grid>
+        </Grid>
+
+
+    </Grid>
+
+</Page>

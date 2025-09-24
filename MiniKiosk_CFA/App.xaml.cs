@@ -1,4 +1,9 @@
 using Uno.Resizetizer;
+using Microsoft.UI.Windowing;
+using Windows.Graphics;
+using WinRT.Interop;
+using System.Diagnostics;
+
 
 namespace MiniKiosk_CFA;
 public partial class App : Application
@@ -6,11 +11,33 @@ public partial class App : Application
     /// <summary>
     /// Initializes the singleton application object. This is the first line of authored code
     /// executed, and as such is the logical equivalent of main() or WinMain().
-    /// </summary>
+    /// </summar
+    /// y>
+    /// private DispatcherTimer? machineHeartbeatTimer;
+
+
+    //private DispatcherTimer? machineHeartbeatTimer;
+    private Windows.System.Threading.ThreadPoolTimer? machineHeartbeatTimer;
+
     public App()
     {
         this.InitializeComponent();
+        AppDomain.CurrentDomain.ProcessExit += OnProcessExit;
+
+        // Handles unhandled exceptions (e.g., crash)
+        AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
     }
+
+    private void OnProcessExit(object? sender, EventArgs e)
+    {
+        MachineInOut.LogMachineEnd(); // Sync version is safest here
+    }
+
+    private void OnUnhandledException(object sender, System.UnhandledExceptionEventArgs e)
+    {
+        MachineInOut.LogMachineEnd();
+    }
+
 
     protected Window? MainWindow { get; private set; }
     protected IHost? Host { get; private set; }
@@ -79,12 +106,30 @@ public partial class App : Application
             );
         MainWindow = builder.Window;
 
-#if DEBUG
-        MainWindow.UseStudio();
-#endif
-        MainWindow.SetWindowIcon();
+
+        MachineInOut.LogMachineStart();
+
+        // ✅ Start heartbeat timer
+        StartMachineHeartbeatTimer();
+
+
+
+        var appWindow = MainWindow.AppWindow;
+        appWindow.SetPresenter(AppWindowPresenterKind.FullScreen);
+
+
+
 
         Host = await builder.NavigateAsync<Shell>();
+    }
+    private void StartMachineHeartbeatTimer()
+    {
+        machineHeartbeatTimer = Windows.System.Threading.ThreadPoolTimer.CreatePeriodicTimer((timer) =>
+        {
+            MachineInOut.UpdateMachineEnd();
+            Debug.WriteLine($"[Heartbeat] Tick at {DateTime.Now}");
+
+        }, TimeSpan.FromSeconds(10));
     }
 
     private static void RegisterRoutes(IViewRegistry views, IRouteRegistry routes)
